@@ -56,33 +56,25 @@ const closeModal = () => {
   width: 100%;
   max-width: 500px;
 
-  background: white;
+  background: var(--bg-color);
+  color: var(--text-color);
+
   border-radius: 16px;
 
-  overflow: hidden;
+  border: 1px solid var(--border-color);
 
-  animation: fadeIn 0.2s ease;
+  overflow: hidden;
 }
 
 .modal-header,
 .modal-footer {
   padding: 16px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.modal-body {
-  padding: 20px;
-}
-
-.modal-footer {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .close-button {
-  border: none;
-  background: none;
-  cursor: pointer;
-  font-size: 18px;
+  background: transparent;
+  color: var(--text-color);
 }
 
 @keyframes fadeIn {

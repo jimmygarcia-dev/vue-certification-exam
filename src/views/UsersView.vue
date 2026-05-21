@@ -4,30 +4,35 @@
     <div class="header">
       <h1>Usuarios</h1>
 
-      <button @click="openCreateModal">
-        Crear Usuario
-      </button>
+      <div class="header-actions">
+
+        <button @click="toggleTheme">
+          {{ theme === 'dark'
+            ? '☀️ Light'
+            : '🌙 Dark' }}
+        </button>
+
+        <button @click="openCreateModal">
+          Crear Usuario
+        </button>
+
+      </div>
     </div>
 
-    <!-- SEARCH -->
     <div class="search-container">
       <input v-model="search" type="text" placeholder="Buscar usuarios..." />
     </div>
 
-    <!-- LOADING -->
     <div v-if="isLoading">
       Cargando usuarios...
     </div>
 
-    <!-- ERROR -->
     <div v-else-if="error">
       {{ error }}
     </div>
 
-    <!-- TABLE -->
     <UsersTable v-else :users="filteredUsers" @edit="openEditModal" @delete="deleteUser" />
 
-    <!-- MODAL -->
     <UserFormModal v-model="isModalOpen" :user="selectedUser" @save="handleSave" />
 
   </div>
@@ -45,6 +50,7 @@ import UserFormModal from "../components/UserFormModal.vue";
 
 import { useUsersStore } from "../stores/useUsersStore";
 import { useDebounce } from "../composables/useDebounce";
+import { useTheme } from "../composables/useTheme";
 
 const {
   users,
@@ -55,6 +61,11 @@ const {
   updateUser,
   deleteUser,
 } = useUsersStore();
+
+const {
+  theme,
+  toggleTheme,
+} = useTheme();
 
 const isModalOpen = ref(false);
 const selectedUser = ref(null);
@@ -125,6 +136,11 @@ const handleSave = (user) => {
   margin-bottom: 24px;
 }
 
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
 .search-container {
   margin-bottom: 20px;
 }
@@ -134,17 +150,22 @@ input {
   max-width: 350px;
 
   padding: 12px;
+
   border-radius: 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-color);
+
+  background: var(--card-color);
+  color: var(--text-color);
 }
 
 button {
   padding: 10px 16px;
+
   border-radius: 10px;
   border: none;
 
-  background: #111827;
-  color: white;
+  background: var(--card-color);
+  color: var(--text-color);
 
   cursor: pointer;
 }

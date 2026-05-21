@@ -96,7 +96,6 @@ const handleSubmit = () => {
   isOpen.value = false;
 };
 </script>
-
 <style scoped>
 form {
   display: flex;
@@ -104,10 +103,18 @@ form {
   gap: 16px;
 }
 
+/* =========================
+   FIELDS
+========================= */
 .field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.field label {
+  color: var(--text-color);
+  font-weight: 500;
 }
 
 .checkbox {
@@ -115,20 +122,65 @@ form {
   align-items: center;
 }
 
+/* =========================
+   INPUTS
+========================= */
 input {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+
+  background: var(--card-color);
+  color: var(--text-color);
+
+  outline: none;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
+input:focus {
+  border-color: #3b82f6;
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+.checkbox input {
+  width: auto;
+}
+
+/* =========================
+   BUTTON
+========================= */
 button {
-  padding: 12px;
+  padding: 12px 16px;
+
   border: none;
   border-radius: 10px;
 
-  background: #111827;
+  background: var(--primary-color);
   color: white;
 
+  font-weight: 600;
+
   cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: scale(0.98);
 }
 </style>
