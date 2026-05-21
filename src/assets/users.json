@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Jimmy García",
+    "email": "jimmy@test.com",
+    "status": true
+  },
+  {
+    "id": 2,
+    "name": "Ana López",
+    "email": "ana@test.com",
+    "status": false
+  },
+  {
+    "id":3,
+    "name": "Elmer Omero",
+    "email": "elmeromero@gmail.com",
+    "status": false
+  }
+]
